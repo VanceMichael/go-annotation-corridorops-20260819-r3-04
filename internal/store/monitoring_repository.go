@@ -132,7 +132,7 @@ func (repository *MonitoringRepository) RecordReading(ctx context.Context, reque
 		if err != nil {
 			return fault.Wrap(fault.CodeInternal, "monitoring.record", "insert reading", err)
 		}
-		if _, err := result.RowsAffected(); err != nil {
+		if err := requireSingleTelemetryInsert(result); err != nil {
 			return err
 		}
 		if alarm != nil {
